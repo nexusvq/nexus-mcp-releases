@@ -3,136 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS MCP — Trạm Tải & Cài Đặt Chính Thức</title>
-  <meta name="description" content="Cài đặt NEXUS MCP cho Revit 2025–2027+, AutoCAD & PDF. Chạy 100% cục bộ trên máy, không cần đăng nhập, tự cập nhật ký số ECDSA P-256." />
+  <title>NEXUS MCP — Tải xuống &amp; Cài đặt</title>
+  <meta name="description" content="Tải xuống và cài đặt NEXUS MCP cho Windows 64-bit — hỗ trợ Autodesk Revit 2025, 2026, 2027+." />
   <link rel="icon" type="image/png" href="./nexus-logo.png" />
   <style>
     /* =========================================================================
-       NEXUS CANVAS DESIGN SYSTEM — Exact 36 Tokens (Dark / Light)
-       Source: HIEUVQ NEXUS MCP CanvasPresentation.cs (KCPD 3653d20)
+       NEXUS CANVAS PALETTE (Dark / Light) — Minimal Clean Portal
        ========================================================================= */
     :root,
     [data-theme="dark"] {
       --window: #13181D;
-      --shell: #171D23;
       --rail: #151B20;
       --panel: #1C242B;
-      --panel-dark: #232D35;
-      --footer: #181F25;
-      --input: #151C22;
-      --border: #5F717C;
+      --panel-soft: #171E24;
+      --footer: #151B20;
       --line: #2C3740;
-      --grid-header: #222C34;
+      --border: #4A5B66;
       --accent: #A8C865;
-      --accent-hover: #B8D875;
+      --accent-hover: #B7D674;
       --focus: #A5C56D;
-      --active: #2D3B29;
       --nav-active: #283526;
       --nav-border: #4B6141;
       --nav-text: #ECF3E2;
-      --button: #242F37;
       --on-accent: #162011;
       --text: #E5ECEE;
       --text-2: #98A7AC;
-      --success: #7CD49E;
       --warning: #F5BC58;
-      --error: #EA99A0;
-      --stage: #26302D;
-      --stage-text: #BAC9C3;
-      --stage-grid: rgba(83, 102, 90, 0.24);
-      --plan-fill: rgba(168, 200, 101, 0.14);
-      --shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
-      --glow: 0 0 0 1px rgba(168, 200, 101, 0.22), 0 12px 32px rgba(168, 200, 101, 0.12);
+      --plan-fill: rgba(168, 200, 101, 0.10);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
     [data-theme="light"] {
       --window: #F0F1EC;
-      --shell: #F6F7F3;
       --rail: #EAECE5;
       --panel: #FFFFFF;
-      --panel-dark: #F3F4EF;
-      --footer: #F4F5F0;
-      --input: #FFFFFF;
-      --border: #8A927F;
+      --panel-soft: #F6F7F3;
+      --footer: #EAECE5;
       --line: #DCDFD6;
-      --grid-header: #F4F5F0;
+      --border: #9AA391;
       --accent: #C9E862;
       --accent-hover: #BCE04E;
       --focus: #5A7514;
-      --active: #EAF2D1;
       --nav-active: #E3ECC8;
       --nav-border: #9FB36A;
       --nav-text: #1F251E;
-      --button: #FFFFFF;
       --on-accent: #202B0E;
       --text: #1F251E;
       --text-2: #5E6859;
-      --success: #2A6B41;
       --warning: #8A5F11;
-      --error: #A93540;
-      --stage: #252D28;
-      --stage-text: #E6EBE3;
-      --stage-grid: rgba(83, 99, 83, 0.28);
-      --plan-fill: rgba(90, 117, 20, 0.10);
-      --shadow: 0 12px 30px rgba(31, 37, 30, 0.08);
-      --glow: 0 0 0 1px rgba(90, 117, 20, 0.28), 0 10px 24px rgba(90, 117, 20, 0.12);
+      --plan-fill: rgba(90, 117, 20, 0.08);
+      --shadow: 0 10px 26px rgba(31, 37, 30, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--window);
+      background-color: var(--window);
+      background-image: radial-gradient(ellipse 70% 38% at 50% 0%, var(--plan-fill), transparent 72%);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a { color: inherit; text-decoration: none; }
-    code, pre, .mono {
-      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-    }
-
-    /* Subtle architectural engineering background */
-    .page-backdrop {
-      background-image:
-        radial-gradient(ellipse 80% 45% at 72% 0%, var(--plan-fill), transparent 70%),
-        linear-gradient(to right, var(--line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-      background-size: 100% 100%, 44px 44px, 44px 44px;
-      background-position: top center, top center, top center;
-      background-attachment: local;
-      position: relative;
-    }
-    .page-backdrop::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 0%, var(--window) 640px);
-      pointer-events: none;
-      z-index: 0;
-    }
+    code, .mono { font-family: "Cascadia Code", Consolas, monospace; }
 
     .container {
-      max-width: 1180px;
+      width: 100%;
+      max-width: 920px;
       margin: 0 auto;
       padding: 0 24px;
-      position: relative;
-      z-index: 1;
     }
 
-    /* ==================== TOP NAVIGATION (CANVAS SHELL) ==================== */
+    /* ==================== HEADER ==================== */
     header {
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--rail) 88%, transparent);
+      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--rail) 90%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      z-index: 20;
     }
-    .nav-bar {
-      height: 64px;
+    .nav {
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -141,69 +99,31 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
+    .brand-icon {
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       background: var(--panel);
       border: 1px solid var(--line);
       display: grid;
       place-items: center;
-      overflow: hidden;
       flex-shrink: 0;
     }
-    .brand-mark img {
-      width: 24px;
-      height: 24px;
+    .brand-icon img {
+      width: 22px;
+      height: 22px;
       object-fit: contain;
     }
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-    .brand-wordmark {
-      font-size: 17px;
+    .brand-name {
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.02em;
-    }
-    .brand-wordmark span { color: var(--focus); }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-2);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-top: 2px;
       white-space: nowrap;
     }
+    .brand-name span { color: var(--focus); }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .nav-links a {
-      font-size: 13px;
-      color: var(--text-2);
-      padding: 7px 11px;
-      border-radius: 7px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .nav-links a:hover {
-      color: var(--text);
-      background: var(--panel);
-      border-color: var(--line);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
     .theme-switch {
       display: inline-flex;
       background: var(--panel);
@@ -216,7 +136,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 30px;
+      height: 28px;
       padding: 0 11px;
       border: 1px solid transparent;
       border-radius: 6px;
@@ -225,6 +145,7 @@
       font-size: 12px;
       font-family: inherit;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .theme-btn.active {
@@ -234,902 +155,404 @@
       font-weight: 600;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 38px;
-      padding: 0 16px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      border: 1px solid var(--line);
-      background: var(--button);
-      color: var(--text);
-      transition: all 0.16s ease;
-    }
-    .btn:hover { border-color: var(--border); transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
-      box-shadow: var(--glow);
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-    .btn-lg {
-      min-height: 48px;
-      padding: 0 22px;
-      font-size: 14.5px;
-      border-radius: 10px;
-    }
+    main { flex: 1; }
 
-    /* ==================== HERO — 2-COLUMN CANVAS WORKBENCH ==================== */
+    /* ==================== HERO (MINIMAL CENTERED) ==================== */
     .hero {
-      padding: 52px 0 42px;
-      display: grid;
-      grid-template-columns: 1.04fr 0.96fr;
-      gap: 28px;
-      align-items: center;
+      padding: 72px 0 48px;
+      text-align: center;
     }
-    .status-pill {
+    .version-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: var(--nav-active);
       border: 1px solid var(--nav-border);
       color: var(--nav-text);
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
+    .dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(168, 200, 101, 0.22);
     }
     .hero h1 {
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.16;
-      letter-spacing: -0.02em;
+      font-size: clamp(30px, 4.4vw, 42px);
+      line-height: 1.18;
       font-weight: 700;
-      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 680px;
+      margin: 0 auto 14px;
     }
     .hero h1 em {
       font-style: normal;
       color: var(--focus);
     }
-    .hero-desc {
+    .hero-sub {
       font-size: 15.5px;
       color: var(--text-2);
       max-width: 560px;
-      margin-bottom: 24px;
+      margin: 0 auto 30px;
     }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 12px;
-      color: var(--text-2);
-      margin-bottom: 18px;
-    }
-    .meta-strip span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .meta-strip strong { color: var(--text); font-weight: 600; }
-
-    .trust-badges {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 22px;
-    }
-    .trust-chip {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 11px 13px;
-    }
-    .trust-chip strong {
-      display: block;
-      font-size: 13px;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-    .trust-chip span {
-      font-size: 11.5px;
-      color: var(--text-2);
-    }
-
-    /* Right Hero Card — Architectural Control Center Preview */
-    .stage-card {
-      background: var(--shell);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .stage-titlebar {
-      height: 40px;
-      padding: 0 14px;
-      background: var(--rail);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--text-2);
-      white-space: nowrap;
-    }
-    .stage-dots {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .stage-dots img { width: 16px; height: 16px; }
-    .stage-body {
-      padding: 18px;
-      background-color: var(--stage);
-      background-image:
-        linear-gradient(to right, var(--stage-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--stage-grid) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--stage-text);
-    }
-    .arch-flow {
+    .download-wrap {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    .arch-node {
-      background: rgba(19, 24, 29, 0.84);
-      border: 1px solid rgba(165, 197, 109, 0.25);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
     }
-    .arch-node.highlight {
-      border-color: #A8C865;
-      background: rgba(40, 53, 38, 0.90);
-    }
-    .arch-node-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .arch-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: rgba(168, 200, 101, 0.14);
-      border: 1px solid rgba(168, 200, 101, 0.34);
-      color: #A8C865;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .arch-node h4 {
-      font-size: 13px;
-      color: #E5ECEE;
-      font-weight: 600;
-    }
-    .arch-node p {
-      font-size: 11.5px;
-      color: #98A7AC;
-      margin-top: 1px;
-    }
-    .arch-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(124, 212, 158, 0.14);
-      color: #7CD49E;
-      border: 1px solid rgba(124, 212, 158, 0.3);
-      white-space: nowrap;
-    }
-    .arch-connector {
-      display: flex;
+    .btn-download {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 11px;
-      color: #A8C865;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 28px;
+      border-radius: 10px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: var(--on-accent);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.16s ease;
     }
-    .stage-footer {
-      padding: 11px 16px;
-      background: var(--footer);
-      border-top: 1px solid var(--line);
+    .btn-download:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .meta-line {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .meta-line strong { color: var(--text); font-weight: 600; }
+    .meta-sep { opacity: 0.4; }
+    .sha-trigger {
+      background: none;
+      border: none;
+      color: var(--focus);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .sha-trigger:hover { text-decoration: underline; }
+
+    .sha-drawer {
+      display: none;
+      margin: 8px auto 0;
+      max-width: 620px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 11.5px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 11.5px;
+      text-align: left;
+    }
+    .sha-drawer.open { display: flex; }
+    .sha-drawer code {
       color: var(--text-2);
-    }
-    .sha-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--input);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 11.5px;
-      margin-top: 6px;
-    }
-    .sha-box code {
-      color: var(--text);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       flex: 1;
     }
-    .copy-mini {
-      background: var(--button);
+    .btn-copy {
+      background: var(--panel-soft);
       border: 1px solid var(--line);
       color: var(--text);
       border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 11px;
+      padding: 5px 10px;
+      font-size: 11.5px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
     }
-    .copy-mini:hover { border-color: var(--focus); color: var(--focus); }
+    .btn-copy:hover { border-color: var(--focus); color: var(--focus); }
 
-    /* ==================== SECTION HEADINGS ==================== */
-    section { padding: 38px 0; }
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
+    /* ==================== SECTION BLOCKS ==================== */
+    .section {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
     }
-    .sec-eyebrow {
+    .section-label {
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.09em;
+      text-transform: uppercase;
       color: var(--focus);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
-    .sec-title {
-      font-size: 24px;
+    .section-title {
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-    .sec-sub {
-      font-size: 13.5px;
-      color: var(--text-2);
-      margin-top: 4px;
+      margin-bottom: 18px;
     }
 
-    /* ==================== BENTO CAPABILITIES ==================== */
-    .bento {
+    /* Support matrix — 3 clean cards */
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-      transition: border-color 0.16s ease;
+      border-radius: 11px;
+      padding: 18px 20px;
     }
-    .card:hover { border-color: var(--border); }
-    .col-7 { grid-column: span 7; }
-    .col-5 { grid-column: span 5; }
-    .col-6 { grid-column: span 6; }
-    .col-4 { grid-column: span 4; }
-    .card-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: var(--nav-active);
-      border: 1px solid var(--nav-border);
-      color: var(--focus);
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-    }
-    .card h3 {
-      font-size: 15.5px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .card p {
-      font-size: 13px;
-      color: var(--text-2);
-    }
-    .chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 14px;
-    }
-    .chip {
+    .card-kicker {
       font-size: 11.5px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--panel-dark);
-      border: 1px solid var(--line);
-      color: var(--text);
+      color: var(--text-2);
+      margin-bottom: 6px;
       font-weight: 500;
     }
-    .chip.accent {
-      background: var(--nav-active);
-      border-color: var(--nav-border);
-      color: var(--nav-text);
-    }
-
-    /* ==================== 4-STEP ONBOARDING ==================== */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    .step-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .step-card h3 { font-size: 14.5px; font-weight: 600; }
-    .step-card p { font-size: 12.5px; color: var(--text-2); }
-    .step-callout {
-      margin-top: auto;
-      padding: 10px 11px;
-      border-radius: 8px;
-      background: var(--panel-dark);
-      border: 1px solid var(--line);
-      font-size: 11.5px;
+    .card-value {
+      font-size: 15px;
+      font-weight: 600;
       color: var(--text);
+      margin-bottom: 6px;
     }
-    .step-callout.warn {
-      border-color: color-mix(in srgb, var(--warning) 45%, var(--line));
-    }
-    .step-callout strong { color: var(--focus); }
-    .step-callout.warn strong { color: var(--warning); }
-
-    /* ==================== PROMPT STARTER DECK ==================== */
-    .prompt-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .prompt-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .prompt-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .prompt-head strong { font-size: 13.5px; }
-    .prompt-text {
+    .card-note {
       font-size: 12.5px;
       color: var(--text-2);
-      background: var(--input);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 12px;
     }
 
-    /* ==================== RELEASE & FAQ ==================== */
-    .split-bottom {
+    /* 3-step install */
+    .steps {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
-    .release-list {
-      list-style: none;
+    .step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 12px;
     }
-    .release-list li {
-      font-size: 13px;
-      color: var(--text-2);
-      padding-left: 16px;
-      position: relative;
-    }
-    .release-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 6px;
-      height: 6px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-    details {
-      background: var(--panel-dark);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 11px 14px;
-      margin-bottom: 8px;
-    }
-    details summary {
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
+    .step-index {
+      display: inline-flex;
       align-items: center;
-    }
-    details summary::after {
-      content: "+";
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--nav-active);
+      border: 1px solid var(--nav-border);
       color: var(--focus);
-      font-size: 16px;
+      font-size: 12px;
       font-weight: 700;
+      margin-bottom: 2px;
     }
-    details[open] summary::after { content: "−"; }
-    details p {
-      font-size: 12.5px;
+    .step h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .step p {
+      font-size: 13px;
       color: var(--text-2);
-      margin-top: 8px;
     }
 
+    .smartscreen-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--text-2);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .smartscreen-note strong { color: var(--text); }
+    .smartscreen-icon {
+      color: var(--warning);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ==================== FOOTER ==================== */
     footer {
-      margin-top: 26px;
+      margin-top: 32px;
       border-top: 1px solid var(--line);
       background: var(--footer);
-      padding: 22px 0;
+      padding: 20px 0;
       font-size: 12px;
       color: var(--text-2);
     }
-    .footer-inner {
+    .footer-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .toast {
       position: fixed;
       right: 20px;
       bottom: 20px;
-      z-index: 60;
+      z-index: 50;
       background: var(--nav-active);
       border: 1px solid var(--nav-border);
       color: var(--nav-text);
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 12.5px;
       font-weight: 600;
       box-shadow: var(--shadow);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       pointer-events: none;
       transition: all 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 1120px) {
-      .nav-links { display: none; }
-    }
-    @media (max-width: 980px) {
-      .hero, .split-bottom, .prompt-grid { grid-template-columns: 1fr; }
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .col-7, .col-5, .col-6, .col-4 { grid-column: span 12; }
-    }
-    @media (max-width: 600px) {
-      .steps-grid, .trust-badges { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .hero { padding: 48px 0 36px; }
+      .grid-3, .steps { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav-bar">
+    <div class="container nav">
       <a class="brand" href="#">
-        <div class="brand-mark">
-          <img src="./nexus-logo.png" alt="Logo NEXUS MCP" />
+        <div class="brand-icon">
+          <img src="./nexus-logo.png" alt="NEXUS MCP" />
         </div>
-        <div class="brand-title">
-          <div class="brand-wordmark">NEXUS MCP<span>.</span></div>
-          <div class="brand-sub">Cổng Cài Đặt Nội Bộ Tổ Chức</div>
-        </div>
+        <div class="brand-name">NEXUS MCP<span>.</span></div>
       </a>
 
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#tinh-nang">Năng lực</a>
-        <a href="#cai-dat">Cài đặt 4 bước</a>
-        <a href="#lenh-mau">Lệnh mẫu AI</a>
-        <a href="#phien-ban">Phiên bản &amp; Hỏi đáp</a>
-      </nav>
-
-      <div class="nav-actions">
-        <div class="theme-switch" role="group" aria-label="Chọn giao diện Sáng hoặc Tối">
-          <button id="btnLight" class="theme-btn" type="button" onclick="setTheme('light')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            Sáng
-          </button>
-          <button id="btnDark" class="theme-btn active" type="button" onclick="setTheme('dark')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            Tối
-          </button>
-        </div>
-        <a id="navDownloadBtn" class="btn btn-primary" href="https://github.com/nexusvq/nexus-mcp-releases/releases/latest">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          Tải ngay
-        </a>
+      <div class="theme-switch" role="group" aria-label="Chuyển giao diện Sáng hoặc Tối">
+        <button id="btnLight" class="theme-btn" type="button" onclick="setTheme('light')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          Sáng
+        </button>
+        <button id="btnDark" class="theme-btn active" type="button" onclick="setTheme('dark')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          Tối
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="page-backdrop">
+  <main>
     <div class="container">
       <!-- ==================== HERO ==================== -->
       <section class="hero">
-        <div>
-          <div class="status-pill">
-            <span class="pulse-dot"></span>
-            <span id="badgeVersion">Phiên bản chính thức v0.10.0 · Windows x64</span>
-          </div>
+        <div class="version-badge">
+          <span class="dot"></span>
+          <span id="badgeVersion">Phiên bản v0.10.0 · Windows 64-bit</span>
+        </div>
 
-          <h1>Kết nối trực tiếp AI vào <em>Revit, AutoCAD &amp; PDF</em> — 100% cục bộ trên máy</h1>
-          <p class="hero-desc">
-            Chỉ bấm đúp cài đặt 1 lần duy nhất. Không cần tài khoản GitHub hay Google, không gửi tệp mô hình lên máy chủ ngoài,
-            tự động tích hợp các động cơ chuyên ngành BIM và tự báo cập nhật ký số <strong>ECDSA P-256</strong> khi có bản mới.
-          </p>
+        <h1>Kết nối AI trực tiếp với <em>Revit, AutoCAD &amp; PDF</em></h1>
+        <p class="hero-sub">
+          Cài đặt nhanh bằng một tệp duy nhất, hoạt động hoàn toàn cục bộ trên máy tính của bạn và tự động thông báo khi có phiên bản mới.
+        </p>
 
-          <div class="cta-row">
-            <a id="heroDownloadBtn" class="btn btn-primary btn-lg" href="https://github.com/nexusvq/nexus-mcp-releases/releases/latest">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-              <span id="heroDownloadLabel">Tải NexusMcp-Setup-v0.10.0-win-x64.exe</span>
-            </a>
-            <a class="btn btn-lg" href="#cai-dat">Xem hướng dẫn 4 bước</a>
-          </div>
+        <div class="download-wrap">
+          <a id="downloadBtn" class="btn-download" href="https://github.com/nexusvq/nexus-mcp-releases/releases/latest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span id="downloadLabel">Tải bộ cài đặt cho Windows (v0.10.0)</span>
+          </a>
 
-          <div class="meta-strip">
-            <span>Dung lượng: <strong id="metaSize">~30.2 MB</strong></span>
-            <span>Hỗ trợ: <strong>Revit 2025 / 2026 / 2027+</strong></span>
+          <div class="meta-line">
+            <span>Windows 10 / 11 (x64)</span>
+            <span class="meta-sep">·</span>
+            <span>Dung lượng: <strong id="metaSize">30.2 MB</strong></span>
+            <span class="meta-sep">·</span>
             <span>Cập nhật: <strong id="metaDate">19/12/2026</strong></span>
+            <span class="meta-sep">·</span>
+            <button class="sha-trigger" type="button" onclick="toggleSha()">Mã kiểm tra SHA-256</button>
           </div>
 
-          <div class="sha-box">
+          <div id="shaDrawer" class="sha-drawer">
             <span class="mono" style="color:var(--focus);font-weight:700;">SHA-256</span>
-            <code id="shaDisplay">Kiểm tra trực tiếp trên trang phát hành Releases</code>
-            <button class="copy-mini" type="button" onclick="copyShaCommand()">Chép lệnh kiểm tra</button>
-          </div>
-
-          <div class="trust-badges">
-            <div class="trust-chip">
-              <strong>0 đăng nhập</strong>
-              <span>Không cần GitHub, Google hay mật khẩu</span>
-            </div>
-            <div class="trust-chip">
-              <strong>0 gửi file lên Cloud</strong>
-              <span>Named Pipe cục bộ, giữ kín hồ sơ .rvt</span>
-            </div>
-            <div class="trust-chip">
-              <strong>Chạy song song</strong>
-              <span>Giữ nguyên 100% 765T Flow &amp; Forge</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Visual: Architectural Local Pipeline Stage -->
-        <div class="stage-card" aria-label="Sơ đồ luồng kết nối cục bộ NEXUS MCP">
-          <div class="stage-titlebar">
-            <div class="stage-dots">
-              <img src="./nexus-logo.png" alt="" />
-              <span>NEXUS MCP · Kết nối cục bộ</span>
-            </div>
-            <span class="mono" style="color:var(--focus);font-size:11px;">NAMED PIPE</span>
-          </div>
-          <div class="stage-body">
-            <div class="arch-flow">
-              <div class="arch-node">
-                <div class="arch-node-left">
-                  <div class="arch-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg>
-                  </div>
-                  <div>
-                    <h4>Trợ lý AI của bạn</h4>
-                    <p>Antigravity · Codex · Claude · Cursor · Windsurf</p>
-                  </div>
-                </div>
-                <span class="arch-tag">Tự đăng ký</span>
-              </div>
-
-              <div class="arch-connector">▼ Giao tiếp stdio · Skill chỉ đường tự cài sẵn ▼</div>
-
-              <div class="arch-node highlight">
-                <div class="arch-node-left">
-                  <div class="arch-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-                  </div>
-                  <div>
-                    <h4>NEXUS MCP Server &amp; Control Center</h4>
-                    <p>PDF 300 DPI · CAD Offline · Tri thức · Cập nhật ECDSA</p>
-                  </div>
-                </div>
-                <span class="arch-tag">v0.10.0</span>
-              </div>
-
-              <div class="arch-connector">▼ Cầu nối đa phiên bản · Nạp lại &lt; 0.5s ▼</div>
-
-              <div class="arch-node">
-                <div class="arch-node-left">
-                  <div class="arch-icon">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></svg>
-                  </div>
-                  <div>
-                    <h4>Autodesk Revit 2025 – 2027+</h4>
-                    <p>Tạo Dầm Ngang · Tạo Ván Khuôn · Thép DV · C# Sandbox</p>
-                  </div>
-                </div>
-                <span class="arch-tag">Cấm tự Save</span>
-              </div>
-            </div>
-          </div>
-          <div class="stage-footer">
-            <span>Tự cài .NET 10 nếu thiếu · 0 cần pyRevit</span>
-            <a href="https://github.com/nexusvq/nexus-mcp-releases/releases" style="color:var(--focus);font-weight:600;white-space:nowrap;">Tất cả bản phát hành →</a>
+            <code id="shaValue">Đang tải thông tin phiên bản...</code>
+            <button class="btn-copy" type="button" onclick="copySha()">Chép lệnh</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== CAPABILITIES BENTO ==================== -->
-      <section id="tinh-nang">
-        <div class="sec-head">
-          <div>
-            <div class="sec-eyebrow">Tích hợp sẵn trong 1 bộ cài duy nhất</div>
-            <h2 class="sec-title">Không cần cài riêng từng Add-in hay pyRevit</h2>
-            <p class="sec-sub">Mọi nguyên lý kỹ thuật, kho tri thức và động cơ dựng hình đã được đóng gói gọn gàng bên trong NEXUS MCP.</p>
-          </div>
-        </div>
+      <!-- ==================== SUPPORTED VERSIONS ==================== -->
+      <section class="section">
+        <div class="section-label">Tương thích</div>
+        <h2 class="section-title">Các phiên bản &amp; môi trường hỗ trợ</h2>
 
-        <div class="bento">
-          <div class="card col-7">
-            <div class="card-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-            </div>
-            <h3>Động cơ chuyên ngành cầu &amp; kết cấu (Loadable Family chuẩn)</h3>
-            <p>
-              Chạy trực tiếp các lõi toán học và hình học đã nghiệm thu đa dự án ngay trong Revit mà không cần mở giao diện thủ công.
-              Tuyệt đối không tạo DirectShape, bảo toàn ID / Tag / Dimension và hoàn tác nguyên tử 1 bước Ctrl+Z.
-            </p>
-            <div class="chip-list">
-              <span class="chip accent">Tạo Dầm Ngang (v9.5.1)</span>
-              <span class="chip accent">Tạo Ván Khuôn (v11.5)</span>
-              <span class="chip accent">Triển Khai Thép DV (v1.8)</span>
-              <span class="chip">Mở tab .rvt thật</span>
-              <span class="chip">Chụp 3D X-Ray &amp; Đo va chạm</span>
-            </div>
-          </div>
-
-          <div class="card col-5">
-            <div class="card-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-            </div>
-            <h3>Đọc bản vẽ PDF &amp; DWG/DXF không cần mở CAD</h3>
-            <p>
-              Cắt vùng bản vẽ PDF khổ A0–A3 nét căng 300 DPI, bóc bảng thống kê thép tiếng Việt, đọc Layer/Block/bảng CAD và kết xuất vùng CAD offline bằng SkiaSharp siêu nhanh.
-            </p>
-            <div class="chip-list">
-              <span class="chip">PDF 300 DPI</span>
-              <span class="chip">DWG / DXF Offline</span>
-              <span class="chip">Kho tri thức .nxpak</span>
-            </div>
-          </div>
-
-          <div class="card col-6">
-            <div class="card-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Bảo vệ dữ liệu dự án nhiều lớp</h3>
-            <p>
-              Cấm cứng lệnh tự lưu tệp dự án gốc, tự nhận diện mô hình Workshared/Central để hỏi xác nhận trước khi chạy mã mở rộng, có Khóa bảo vệ (Shield) từng cửa sổ Revit và phanh khẩn cấp <strong>Chỉ đọc</strong> ngay tại khay hệ thống.
-            </p>
-          </div>
-
-          <div class="card col-6">
-            <div class="card-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-            </div>
-            <h3>Tự báo cập nhật &amp; Nâng cấp 1 bấm (Rollback &lt; 1s)</h3>
-            <p>
-              Khi tổ chức phát hành phiên bản mới, ứng dụng tự kiểm tra ngầm mỗi 2 giờ và bật thông báo lịch sự. Bấm 1 nút để tải, xác thực chữ ký <strong>ECDSA P-256</strong> + <strong>SHA-256</strong> và giải nén song song không bao giờ bị khóa file.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 4-STEP INSTALL ==================== -->
-      <section id="cai-dat">
-        <div class="sec-head">
-          <div>
-            <div class="sec-eyebrow">Quy trình 2 phút cho máy mới</div>
-            <h2 class="sec-title">Cài đặt 4 bước — Không cần biết thư mục hay dòng lệnh</h2>
-            <p class="sec-sub">Đóng Revit trước khi chạy bộ cài để cập nhật sạch bộ cầu nối Revit Bridge.</p>
-          </div>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h3>Tải &amp; chạy Setup.exe</h3>
-            <p>Bấm nút tải ở đầu trang và mở tệp <code class="mono">NexusMcp-Setup-*.exe</code>. Bộ cài tự cài ngầm không cần quyền Admin và tự bổ sung <code class="mono">.NET 10 Runtime</code> nếu máy bạn chưa có.</p>
-            <div class="step-callout warn">
-              <strong>Lưu ý Windows SmartScreen (lần đầu):</strong> Nếu hiện bảng xanh <em>"Windows protected your PC"</em>, bấm <strong>More info</strong> → <strong>Run anyway</strong>. Các lần tự cập nhật sau sẽ không bao giờ hiện lại.
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h3>Mở Revit → bấm Always Load</h3>
-            <p>Khởi động Autodesk Revit (2025, 2026 hoặc 2027+). Khi Revit hỏi xác nhận Add-in mới tên <strong>NEXUS MCP Bridge</strong>, chọn <strong>Always Load</strong> đúng 1 lần duy nhất.</p>
-            <div class="step-callout">
-              <strong>Chạy song song an toàn:</strong> Không ảnh hưởng đến các Add-in Revit hoặc MCP khác đã cài sẵn trên máy.
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h3>Mở ứng dụng AI của bạn</h3>
-            <p>Bộ cài đã tự thêm <code class="mono">nexus-mcp</code> và tệp hướng dẫn AI (<code class="mono">SKILL.md</code>) vào Antigravity, Codex, Claude, Cursor, Windsurf (giữ nguyên toàn bộ MCP cũ).</p>
-            <div class="step-callout">
-              <strong>Mẹo:</strong> Nếu ứng dụng AI đang mở sẵn trước khi cài, hãy tắt mở lại (hoặc bấm <strong>Refresh MCP</strong>) 1 lần để nhận ngay.
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-num">4</div>
-            <h3>Kiểm tra trong Control Center</h3>
-            <p>Mở <strong>NEXUS MCP</strong> từ Start Menu (biểu tượng chữ <strong>N</strong>) để thấy cửa sổ Revit đang kết nối màu xanh. Đóng cửa sổ sẽ thu gọn nhẹ nhàng xuống khay hệ thống để tự đón bản cập nhật mới.</p>
-            <div class="step-callout">
-              <strong>Thử ngay:</strong> Chép 1 trong 4 câu lệnh mẫu ở mục ngay bên dưới dán vào khung chat AI!
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== SAMPLE PROMPTS ==================== -->
-      <section id="lenh-mau">
-        <div class="sec-head">
-          <div>
-            <div class="sec-eyebrow">Bắt đầu ngay trong 30 giây</div>
-            <h2 class="sec-title">4 câu lệnh mẫu kiểm thử nhanh</h2>
-            <p class="sec-sub">Bấm nút <strong>Chép lệnh</strong> rồi dán thẳng vào Antigravity, Codex hoặc Claude khi đang mở 1 mô hình Revit.</p>
-          </div>
-        </div>
-
-        <div class="prompt-grid">
-          <div class="prompt-card">
-            <div class="prompt-head">
-              <strong>01. Kiểm tra kết nối &amp; cửa sổ Revit</strong>
-              <button class="copy-mini" type="button" onclick="copyPrompt(this)">Chép lệnh</button>
-            </div>
-            <div class="prompt-text">Dùng nexus-mcp kiểm tra các cửa sổ Revit đang mở, liệt kê danh sách tài liệu và thống kê nhanh các nhóm cấu kiện kết cấu trong View 3D hiện hành.</div>
-          </div>
-
-          <div class="prompt-card">
-            <div class="prompt-head">
-              <strong>02. Đọc bản vẽ PDF &amp; Bố trí dầm ngang</strong>
-              <button class="copy-mini" type="button" onclick="copyPrompt(this)">Chép lệnh</button>
-            </div>
-            <div class="prompt-text">Dùng nexus-mcp đọc bản vẽ PDF kết cấu phần trên tại đường dẫn [dán đường dẫn], sau đó bố trí dầm ngang cho nhịp đang hiện trên View 3D (mặc định không cắt gọt theo dầm chủ, khấc đỉnh tự tính).</div>
-          </div>
-
-          <div class="prompt-card">
-            <div class="prompt-head">
-              <strong>03. Tạo tấm ván khuôn cố định bề rộng b</strong>
-              <button class="copy-mini" type="button" onclick="copyPrompt(this)">Chép lệnh</button>
-            </div>
-            <div class="prompt-text">Dùng nexus-mcp đọc thông số tấm ván khuôn từ bản vẽ PDF, sau đó tạo tấm ván khuôn bằng động cơ taovankhuon (ưu tiên cố định bề rộng b từ tim CL) và kiểm tra va chạm 0 Hard Clash.</div>
-          </div>
-
-          <div class="prompt-card">
-            <div class="prompt-head">
-              <strong>04. Kiểm toán cốt thép &amp; Xuất thống kê chuẩn DV</strong>
-              <button class="copy-mini" type="button" onclick="copyPrompt(this)">Chép lệnh</button>
-            </div>
-            <div class="prompt-text">Dùng nexus-mcp kiểm toán quy cách thanh thép cho cấu kiện đang chọn theo quy chuẩn DV trong kho tri thức, đối chiếu số lượng và xuất bảng thống kê cốt thép kèm XLSX.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== RELEASE NOTES & FAQ ==================== -->
-      <section id="phien-ban">
-        <div class="split-bottom">
+        <div class="grid-3">
           <div class="card">
-            <div class="sec-eyebrow">Nhật ký phát hành</div>
-            <h3 id="relHeading" style="font-size:18px;margin-bottom:4px;">NEXUS MCP v0.10.0 (Chính thức)</h3>
-            <p id="relSub" style="font-size:12.5px;">Đã ký số xác thực ECDSA P-256 · Hỗ trợ cập nhật 1 bấm trong ứng dụng</p>
-            <ul id="relNotesList" class="release-list">
-              <li>Phát hành chính thức bộ cài 1 chạm kèm tự động cài .NET 10 Desktop Runtime &amp; Skill chỉ đường AI.</li>
-              <li>Tăng cường bảo mật P0: bắt buộc chữ ký ECDSA P-256 &amp; SHA-256, SandboxAuto cho file Local và hỏi duyệt cho file Workshared/Central.</li>
-              <li>Nâng cấp P1 cho CAD/PDF/Revit/DV: đọc bảng &amp; kết xuất vùng CAD offline bằng SkiaSharp, kiểm toán thép DV, đọc Schedule &amp; View Filter.</li>
-            </ul>
-            <div class="chip-list" style="margin-top:16px;">
-              <a class="chip accent" href="https://github.com/nexusvq/nexus-mcp-releases/releases/latest">Mở trang Release đầy đủ ↗</a>
-              <a class="chip" href="./org-update-pubkey.pem">Tải khóa công khai (.pem)</a>
-            </div>
+            <div class="card-kicker">Phần mềm BIM &amp; Bản vẽ</div>
+            <div class="card-value">Autodesk Revit 2025 – 2027+</div>
+            <div class="card-note">Hỗ trợ đọc trực tiếp bản vẽ PDF, DWG và DXF ngay trên máy.</div>
           </div>
 
           <div class="card">
-            <div class="sec-eyebrow">Câu hỏi thường gặp</div>
-            <h3 style="font-size:18px;margin-bottom:12px;">Giải đáp nhanh cho người mới</h3>
+            <div class="card-kicker">Ứng dụng AI tương thích</div>
+            <div class="card-value">Antigravity, Codex, Claude, Cursor, Windsurf</div>
+            <div class="card-note">Tự động nhận diện và thiết lập kết nối sẵn trong quá trình cài đặt.</div>
+          </div>
 
-            <details open>
-              <summary>Cài đặt và nhận cập nhật có cần tài khoản GitHub hay Google không?</summary>
-              <p>Hoàn toàn <strong>không cần</strong>. Bạn chỉ tải tệp cài đặt về chạy 1 lần. Mọi bản cập nhật về sau được ứng dụng tự tải qua HTTPS công khai và xác thực bằng chữ ký số nội bộ.</p>
-            </details>
+          <div class="card">
+            <div class="card-kicker">Yêu cầu hệ thống</div>
+            <div class="card-value">Windows 10 / 11 (64-bit)</div>
+            <div class="card-note">Không cần quyền quản trị, không cần tài khoản; tự bổ sung môi trường chạy nếu thiếu.</div>
+          </div>
+        </div>
+      </section>
 
-            <details>
-              <summary>Khi tổ chức ra bản mới, tôi phải làm gì?</summary>
-              <p>Ứng dụng chạy gọn dưới khay hệ thống sẽ tự kiểm tra định kỳ và bật hộp thoại hỏi bạn có muốn cập nhật không. Chỉ cần bấm <strong>Cập nhật ngay</strong> — không cần gỡ bản cũ hay cài lại.</p>
-            </details>
+      <!-- ==================== 3-STEP INSTALL ==================== -->
+      <section class="section">
+        <div class="section-label">Hướng dẫn nhanh</div>
+        <h2 class="section-title">Cài đặt trong 3 bước</h2>
 
-            <details>
-              <summary>Máy tôi đã cài 765T Flow hoặc 765T Forge thì có bị xung đột không?</summary>
-              <p><strong>Không.</strong> NEXUS MCP được thiết kế để chạy song song bổ trợ, tự sao lưu tệp cấu hình (.bak) và giữ nguyên 100% các MCP và Add-in Revit đang có của bạn.</p>
-            </details>
+        <div class="steps">
+          <div class="step">
+            <div class="step-index">01</div>
+            <h3>Chạy tệp cài đặt</h3>
+            <p>Đóng Revit (nếu đang mở), sau đó mở tệp <code class="mono">.exe</code> vừa tải về và bấm cài đặt cho đến khi hoàn tất.</p>
+          </div>
 
-            <details>
-              <summary>Dữ liệu mô hình Revit của tôi có bị gửi ra ngoài không?</summary>
-              <p><strong>Không bao giờ.</strong> Toàn bộ giao tiếp giữa ứng dụng AI và Revit diễn ra cục bộ qua Named Pipe trên chính máy tính của bạn; NEXUS MCP cũng khóa cứng không bao giờ tự lưu đè tệp .rvt gốc.</p>
-            </details>
+          <div class="step">
+            <div class="step-index">02</div>
+            <h3>Xác nhận trong Revit</h3>
+            <p>Mở lại Autodesk Revit. Khi xuất hiện hộp thoại xác nhận nạp tiện ích lần đầu, chọn <strong>Always Load</strong>.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-index">03</div>
+            <h3>Sẵn sàng sử dụng</h3>
+            <p>Mở lại ứng dụng AI của bạn để kết nối. Từ các phiên bản sau, ứng dụng sẽ tự động thông báo cập nhật ngay trên máy.</p>
+          </div>
+        </div>
+
+        <div class="smartscreen-note">
+          <svg class="smartscreen-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <div>
+            <strong>Lưu ý khi mở tệp cài đặt lần đầu:</strong> Nếu Windows Defender SmartScreen hiện thông báo <em>"Windows protected your PC"</em>, bấm <strong>More info</strong> → <strong>Run anyway</strong> để tiếp tục. Các lần cập nhật trực tiếp trong ứng dụng về sau sẽ không hiện lại thông báo này.
           </div>
         </div>
       </section>
@@ -1137,9 +560,9 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div><strong>NEXUS MCP</strong> · Phiên bản nội bộ tổ chức (Phi thương mại) · Ký số xác thực <code class="mono">ECDSA P-256</code></div>
-      <div>Kênh phát hành chỉ chứa gói cài đặt đã biên dịch · Không chứa mã nguồn</div>
+    <div class="container footer-row">
+      <div><strong>NEXUS MCP</strong> · Windows 64-bit</div>
+      <div>Hoạt động cục bộ trên máy · Không yêu cầu đăng nhập</div>
     </div>
   </footer>
 
@@ -1147,15 +570,12 @@
 
   <script>
     const REPO = "nexusvq/nexus-mcp-releases";
-    const FALLBACK = {
+    const state = {
       version: "0.10.0",
-      setupName: "NexusMcp-Setup-v0.10.0-win-x64.exe",
-      setupUrl: "https://github.com/nexusvq/nexus-mcp-releases/releases/latest",
-      setupSizeMb: "30.2 MB",
-      publishedVi: "19/12/2026",
+      fileName: "NexusMcp-Setup-v0.10.0-win-x64.exe",
+      downloadUrl: "https://github.com/nexusvq/nexus-mcp-releases/releases/latest",
       sha256: ""
     };
-    let latestState = { ...FALLBACK };
 
     function setTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
@@ -1170,102 +590,59 @@
       setTheme(saved === "light" ? "light" : "dark");
     })();
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    function toggleSha() {
+      document.getElementById("shaDrawer").classList.toggle("open");
     }
 
-    function copyText(text, successMsg) {
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copySha() {
+      const cmd = state.sha256
+        ? `(Get-FileHash "$env:USERPROFILE\\Downloads\\${state.fileName}" -Algorithm SHA256).Hash -eq "${state.sha256}"`
+        : `Get-FileHash "$env:USERPROFILE\\Downloads\\${state.fileName}" -Algorithm SHA256`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
+        navigator.clipboard.writeText(cmd).then(() => showToast("Đã chép lệnh kiểm tra SHA-256!"));
       }
     }
 
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); showToast(successMsg); } catch (_) {}
-      document.body.removeChild(ta);
-    }
-
-    function copyPrompt(btn) {
-      const text = btn.closest(".prompt-card").querySelector(".prompt-text").textContent.trim();
-      copyText(text, "Đã chép câu lệnh mẫu — hãy dán vào khung chat AI!");
-    }
-
-    function copyShaCommand() {
-      const file = latestState.setupName;
-      const cmd = latestState.sha256
-        ? `(Get-FileHash "$env:USERPROFILE\\Downloads\\${file}" -Algorithm SHA256).Hash -eq "${latestState.sha256}"`
-        : `Get-FileHash "$env:USERPROFILE\\Downloads\\${file}" -Algorithm SHA256`;
-      copyText(cmd, "Đã chép lệnh kiểm tra SHA-256 (PowerShell)!");
-    }
-
-    async function hydrateLatestRelease() {
+    async function loadLatestRelease() {
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
           headers: { Accept: "application/vnd.github+json" }
         });
         if (!res.ok) return;
         const rel = await res.json();
-        const tag = (rel.tag_name || "").replace(/^v/i, "") || FALLBACK.version;
-        const setupAsset = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
-        const d = rel.published_at ? new Date(rel.published_at) : null;
-        const dateVi = d ? d.toLocaleDateString("vi-VN") : FALLBACK.publishedVi;
+        const ver = (rel.tag_name || "").replace(/^v/i, "") || state.version;
+        const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+        const dateVi = rel.published_at ? new Date(rel.published_at).toLocaleDateString("vi-VN") : "";
 
-        latestState.version = tag;
-        latestState.publishedVi = dateVi;
-        if (setupAsset) {
-          latestState.setupName = setupAsset.name;
-          latestState.setupUrl = setupAsset.browser_download_url;
-          latestState.setupSizeMb = `${(setupAsset.size / (1024 * 1024)).toFixed(1)} MB`;
-          if (setupAsset.digest && setupAsset.digest.startsWith("sha256:")) {
-            latestState.sha256 = setupAsset.digest.slice(7);
+        state.version = ver;
+        document.getElementById("badgeVersion").textContent = `Phiên bản v${ver} · Windows 64-bit`;
+        document.getElementById("downloadLabel").textContent = `Tải bộ cài đặt cho Windows (v${ver})`;
+
+        if (exe) {
+          state.fileName = exe.name;
+          state.downloadUrl = exe.browser_download_url;
+          document.getElementById("downloadBtn").href = exe.browser_download_url;
+          document.getElementById("metaSize").textContent = `${(exe.size / (1024 * 1024)).toFixed(1)} MB`;
+          if (exe.digest && exe.digest.startsWith("sha256:")) {
+            state.sha256 = exe.digest.slice(7);
+            document.getElementById("shaValue").textContent = state.sha256;
           }
         }
-
-        document.getElementById("badgeVersion").textContent = `Phiên bản chính thức v${tag} · Windows x64`;
-        document.getElementById("heroDownloadLabel").textContent = `Tải ${latestState.setupName}`;
-        document.getElementById("heroDownloadBtn").href = latestState.setupUrl;
-        document.getElementById("navDownloadBtn").href = latestState.setupUrl;
-        document.getElementById("metaSize").textContent = latestState.setupSizeMb;
-        document.getElementById("metaDate").textContent = dateVi;
-        document.getElementById("relHeading").textContent = `NEXUS MCP v${tag} (Chính thức)`;
-
-        if (latestState.sha256) {
-          document.getElementById("shaDisplay").textContent = latestState.sha256;
+        if (dateVi) {
+          document.getElementById("metaDate").textContent = dateVi;
         }
-
-        if (rel.body) {
-          const bullets = rel.body
-            .split(/\r?\n/)
-            .map(l => l.trim())
-            .filter(l => l.startsWith("- ") && !/^- \*\*(App-Only Zip SHA-256|Chu ky so|MinBridgeVersion)/i.test(l))
-            .map(l => l.slice(2).trim())
-            .slice(0, 6);
-          if (bullets.length > 0) {
-            const ul = document.getElementById("relNotesList");
-            ul.innerHTML = "";
-            for (const b of bullets) {
-              const li = document.createElement("li");
-              li.textContent = b;
-              ul.appendChild(li);
-            }
-          }
-        }
-      } catch (_) {
-        // Fallback giữ nguyên thông số bản phát hành mặc định
-      }
+      } catch (_) {}
     }
 
-    hydrateLatestRelease();
+    loadLatestRelease();
   </script>
 </body>
 </html>
