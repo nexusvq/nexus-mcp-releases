@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="./nexus-logo.png" />
   <style>
     /* =========================================================================
-       NEXUS CANVAS PALETTE (Dark / Light) — Minimal Clean Portal
+       NEXUS CANVAS PALETTE (Dark / Light) + Antigravity Living Motion
        ========================================================================= */
     :root,
     [data-theme="dark"] {
@@ -29,8 +29,10 @@
       --text: #E5ECEE;
       --text-2: #98A7AC;
       --warning: #F5BC58;
-      --plan-fill: rgba(168, 200, 101, 0.10);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      --plan-fill: rgba(168, 200, 101, 0.12);
+      --orb-b: rgba(124, 212, 158, 0.08);
+      --card-glow: rgba(168, 200, 101, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
     }
 
     [data-theme="light"] {
@@ -51,8 +53,10 @@
       --text: #1F251E;
       --text-2: #5E6859;
       --warning: #8A5F11;
-      --plan-fill: rgba(90, 117, 20, 0.08);
-      --shadow: 0 10px 26px rgba(31, 37, 30, 0.06);
+      --plan-fill: rgba(90, 117, 20, 0.09);
+      --orb-b: rgba(159, 179, 106, 0.12);
+      --card-glow: rgba(90, 117, 20, 0.11);
+      --shadow: 0 10px 26px rgba(31, 37, 30, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,18 +64,70 @@
     body {
       font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--window);
-      background-image: radial-gradient(ellipse 70% 38% at 50% 0%, var(--plan-fill), transparent 72%);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
     code, .mono { font-family: "Cascadia Code", Consolas, monospace; }
+
+    /* ==================== LIVING ANTIGRAVITY CANVAS & AMBIENT ORBS ==================== */
+    #antigravity-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      will-change: transform;
+      opacity: 0.9;
+    }
+    .orb-1 {
+      width: 560px;
+      height: 360px;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--plan-fill);
+      animation: floatOrb1 14s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      top: 32%;
+      right: -120px;
+      background: var(--orb-b);
+      animation: floatOrb2 18s ease-in-out infinite alternate;
+    }
+    @keyframes floatOrb1 {
+      0%   { transform: translate(-54%, 0px) scale(1); }
+      100% { transform: translate(-46%, 26px) scale(1.08); }
+    }
+    @keyframes floatOrb2 {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-34px, -28px) scale(1.1); }
+    }
+
+    header, main, footer { position: relative; z-index: 2; }
 
     .container {
       width: 100%;
@@ -83,8 +139,8 @@
     /* ==================== HEADER ==================== */
     header {
       border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--rail) 88%, transparent);
-      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--rail) 80%, transparent);
+      backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -110,6 +166,11 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .brand:hover .brand-icon {
+      border-color: var(--focus);
+      transform: translateY(-1px);
     }
     .brand-icon img {
       width: 22px;
@@ -146,7 +207,7 @@
       font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
     .theme-btn.active {
       background: var(--nav-active);
@@ -157,35 +218,70 @@
 
     main { flex: 1; }
 
+    /* ==================== ENTRANCE & SCROLL REVEAL MOTION ==================== */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-rise {
+      opacity: 0;
+      animation: riseIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.13s; }
+    .delay-3 { animation-delay: 0.21s; }
+    .delay-4 { animation-delay: 0.29s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--stagger, 0ms);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* ==================== HERO (MINIMAL CENTERED) ==================== */
     .hero {
-      padding: 72px 0 48px;
+      padding: 76px 0 54px;
       text-align: center;
     }
     .version-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: var(--nav-active);
+      background: color-mix(in srgb, var(--nav-active) 88%, transparent);
       border: 1px solid var(--nav-border);
       color: var(--nav-text);
       font-size: 12px;
       font-weight: 600;
       margin-bottom: 22px;
+      backdrop-filter: blur(8px);
     }
     .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(168, 200, 101, 0.55);
+      animation: softPulse 2.6s ease-out infinite;
     }
+    @keyframes softPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(168, 200, 101, 0.55); }
+      70%  { box-shadow: 0 0 0 8px rgba(168, 200, 101, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(168, 200, 101, 0); }
+    }
+
     .hero h1 {
-      font-size: clamp(30px, 4.4vw, 42px);
+      font-size: clamp(30px, 4.4vw, 43px);
       line-height: 1.18;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.022em;
       max-width: 680px;
       margin: 0 auto 14px;
     }
@@ -197,23 +293,25 @@
       font-size: 15.5px;
       color: var(--text-2);
       max-width: 560px;
-      margin: 0 auto 30px;
+      margin: 0 auto 32px;
     }
 
     .download-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
     .btn-download {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       min-height: 52px;
       padding: 0 28px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--accent);
       border: 1px solid var(--accent);
       color: var(--on-accent);
@@ -221,12 +319,29 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: all 0.16s ease;
+      will-change: transform;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.25s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Subtle diagonal light sweep on hover */
+    .btn-download::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .btn-download:hover::after {
+      left: 150%;
     }
     .btn-download:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
-      transform: translateY(-1px);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 18px 40px rgba(168, 200, 101, 0.22);
     }
 
     .meta-line {
@@ -254,10 +369,11 @@
 
     .sha-drawer {
       display: none;
-      margin: 8px auto 0;
+      margin: 6px auto 0;
       max-width: 620px;
       width: 100%;
-      background: var(--panel);
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       border-radius: 9px;
       padding: 10px 14px;
@@ -267,7 +383,10 @@
       gap: 10px;
       text-align: left;
     }
-    .sha-drawer.open { display: flex; }
+    .sha-drawer.open {
+      display: flex;
+      animation: riseIn 0.24s ease forwards;
+    }
     .sha-drawer code {
       color: var(--text-2);
       overflow: hidden;
@@ -286,12 +405,13 @@
       font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
     .btn-copy:hover { border-color: var(--focus); color: var(--focus); }
 
-    /* ==================== SECTION BLOCKS ==================== */
+    /* ==================== SECTION BLOCKS & SPOTLIGHT CARDS ==================== */
     .section {
-      padding: 28px 0;
+      padding: 30px 0;
       border-top: 1px solid var(--line);
     }
     .section-label {
@@ -308,18 +428,41 @@
       margin-bottom: 18px;
     }
 
-    /* Support matrix — 3 clean cards */
-    .grid-3 {
+    .grid-3,
+    .steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
-    .card {
-      background: var(--panel);
+
+    /* Interactive cursor spotlight card */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--panel) 90%, transparent);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 18px 20px;
+      border-radius: 12px;
+      padding: 19px 20px;
+      transition: border-color 0.22s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
     }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--card-glow), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover {
+      border-color: var(--nav-border);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .spotlight-card > * { position: relative; z-index: 1; }
+
     .card-kicker {
       font-size: 11.5px;
       color: var(--text-2);
@@ -337,17 +480,7 @@
       color: var(--text-2);
     }
 
-    /* 3-step install */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
     .step {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -356,8 +489,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 7px;
       background: var(--nav-active);
       border: 1px solid var(--nav-border);
@@ -365,21 +498,22 @@
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 2px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .step h3 {
-      font-size: 14.5px;
-      font-weight: 600;
+    .step:hover .step-index {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
     }
-    .step p {
-      font-size: 13px;
-      color: var(--text-2);
-    }
+    .step h3 { font-size: 14.5px; font-weight: 600; }
+    .step p  { font-size: 13px; color: var(--text-2); }
 
     .smartscreen-note {
       margin-top: 14px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: 10px;
-      background: var(--panel-soft);
+      background: color-mix(in srgb, var(--panel-soft) 90%, transparent);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--line);
       font-size: 12.5px;
       color: var(--text-2);
@@ -398,7 +532,8 @@
     footer {
       margin-top: 32px;
       border-top: 1px solid var(--line);
-      background: var(--footer);
+      background: color-mix(in srgb, var(--footer) 86%, transparent);
+      backdrop-filter: blur(8px);
       padding: 20px 0;
       font-size: 12px;
       color: var(--text-2);
@@ -432,12 +567,24 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 760px) {
-      .hero { padding: 48px 0 36px; }
+      .hero { padding: 52px 0 38px; }
       .grid-3, .steps { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb, .dot, .anim-rise { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      #antigravity-canvas { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+  <canvas id="antigravity-canvas" aria-hidden="true"></canvas>
+
   <header>
     <div class="container nav">
       <a class="brand" href="#">
@@ -464,17 +611,17 @@
     <div class="container">
       <!-- ==================== HERO ==================== -->
       <section class="hero">
-        <div class="version-badge">
+        <div class="version-badge anim-rise delay-1">
           <span class="dot"></span>
           <span id="badgeVersion">Phiên bản v0.10.0 · Windows 64-bit</span>
         </div>
 
-        <h1>Kết nối AI trực tiếp với <em>Revit, AutoCAD &amp; PDF</em></h1>
-        <p class="hero-sub">
+        <h1 class="anim-rise delay-2">Kết nối AI trực tiếp với <em>Revit, AutoCAD &amp; PDF</em></h1>
+        <p class="hero-sub anim-rise delay-3">
           Cài đặt nhanh bằng một tệp duy nhất, hoạt động hoàn toàn cục bộ trên máy tính của bạn và tự động thông báo khi có phiên bản mới.
         </p>
 
-        <div class="download-wrap">
+        <div class="download-wrap anim-rise delay-4">
           <a id="downloadBtn" class="btn-download" href="https://github.com/nexusvq/nexus-mcp-releases/releases/latest">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             <span id="downloadLabel">Tải bộ cài đặt cho Windows (v0.10.0)</span>
@@ -500,23 +647,23 @@
 
       <!-- ==================== SUPPORTED VERSIONS ==================== -->
       <section class="section">
-        <div class="section-label">Tương thích</div>
-        <h2 class="section-title">Các phiên bản &amp; môi trường hỗ trợ</h2>
+        <div class="section-label reveal">Tương thích</div>
+        <h2 class="section-title reveal" style="--stagger:60ms">Các phiên bản &amp; môi trường hỗ trợ</h2>
 
         <div class="grid-3">
-          <div class="card">
+          <div class="spotlight-card reveal" style="--stagger:90ms">
             <div class="card-kicker">Phần mềm BIM &amp; Bản vẽ</div>
             <div class="card-value">Autodesk Revit 2025 – 2027+</div>
             <div class="card-note">Hỗ trợ đọc trực tiếp bản vẽ PDF, DWG và DXF ngay trên máy.</div>
           </div>
 
-          <div class="card">
+          <div class="spotlight-card reveal" style="--stagger:160ms">
             <div class="card-kicker">Ứng dụng AI tương thích</div>
             <div class="card-value">Antigravity, Codex, Claude, Cursor, Windsurf</div>
             <div class="card-note">Tự động nhận diện và thiết lập kết nối sẵn trong quá trình cài đặt.</div>
           </div>
 
-          <div class="card">
+          <div class="spotlight-card reveal" style="--stagger:230ms">
             <div class="card-kicker">Yêu cầu hệ thống</div>
             <div class="card-value">Windows 10 / 11 (64-bit)</div>
             <div class="card-note">Không cần quyền quản trị, không cần tài khoản; tự bổ sung môi trường chạy nếu thiếu.</div>
@@ -526,30 +673,30 @@
 
       <!-- ==================== 3-STEP INSTALL ==================== -->
       <section class="section">
-        <div class="section-label">Hướng dẫn nhanh</div>
-        <h2 class="section-title">Cài đặt trong 3 bước</h2>
+        <div class="section-label reveal">Hướng dẫn nhanh</div>
+        <h2 class="section-title reveal" style="--stagger:60ms">Cài đặt trong 3 bước</h2>
 
         <div class="steps">
-          <div class="step">
+          <div class="spotlight-card step reveal" style="--stagger:90ms">
             <div class="step-index">01</div>
             <h3>Chạy tệp cài đặt</h3>
             <p>Đóng Revit (nếu đang mở), sau đó mở tệp <code class="mono">.exe</code> vừa tải về và bấm cài đặt cho đến khi hoàn tất.</p>
           </div>
 
-          <div class="step">
+          <div class="spotlight-card step reveal" style="--stagger:160ms">
             <div class="step-index">02</div>
             <h3>Xác nhận trong Revit</h3>
             <p>Mở lại Autodesk Revit. Khi xuất hiện hộp thoại xác nhận nạp tiện ích lần đầu, chọn <strong>Always Load</strong>.</p>
           </div>
 
-          <div class="step">
+          <div class="spotlight-card step reveal" style="--stagger:230ms">
             <div class="step-index">03</div>
             <h3>Sẵn sàng sử dụng</h3>
             <p>Mở lại ứng dụng AI của bạn để kết nối. Từ các phiên bản sau, ứng dụng sẽ tự động thông báo cập nhật ngay trên máy.</p>
           </div>
         </div>
 
-        <div class="smartscreen-note">
+        <div class="smartscreen-note reveal" style="--stagger:280ms">
           <svg class="smartscreen-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
           <div>
             <strong>Lưu ý khi mở tệp cài đặt lần đầu:</strong> Nếu Windows Defender SmartScreen hiện thông báo <em>"Windows protected your PC"</em>, bấm <strong>More info</strong> → <strong>Run anyway</strong> để tiếp tục. Các lần cập nhật trực tiếp trong ứng dụng về sau sẽ không hiện lại thông báo này.
@@ -562,7 +709,7 @@
   <footer>
     <div class="container footer-row">
       <div><strong>NEXUS MCP</strong> · Windows 64-bit</div>
-      <div>Hoạt động cục bộ trên máy · Không yêu cầu đăng nhập</div>
+      <div>Hoạt động cục bộ trên máy · Tự động cập nhật</div>
     </div>
   </footer>
 
@@ -574,10 +721,12 @@
       version: "0.10.0",
       fileName: "NexusMcp-Setup-v0.10.0-win-x64.exe",
       downloadUrl: "https://github.com/nexusvq/nexus-mcp-releases/releases/latest",
-      sha256: ""
+      sha256: "",
+      theme: "dark"
     };
 
     function setTheme(theme) {
+      state.theme = theme;
       document.documentElement.setAttribute("data-theme", theme);
       document.getElementById("btnDark").classList.toggle("active", theme === "dark");
       document.getElementById("btnLight").classList.toggle("active", theme === "light");
@@ -641,6 +790,202 @@
         }
       } catch (_) {}
     }
+
+    /* ==================== INTERACTIVE SPOTLIGHT & MAGNETIC CTA ==================== */
+    (function initMicroInteractions() {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+
+      // Scroll reveal observer
+      const io = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+      // Cursor spotlight on cards
+      document.querySelectorAll(".spotlight-card").forEach(card => {
+        card.addEventListener("pointermove", e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // Subtle magnetic hover on primary Download button
+      const dlBtn = document.getElementById("downloadBtn");
+      if (dlBtn) {
+        dlBtn.addEventListener("pointermove", e => {
+          const r = dlBtn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+          const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+          dlBtn.style.transform = `translate(${(dx * 5).toFixed(1)}px, ${(dy * 3.5 - 1.5).toFixed(1)}px)`;
+        });
+        dlBtn.addEventListener("pointerleave", () => {
+          dlBtn.style.transform = "";
+        });
+      }
+    })();
+
+    /* ==================== ANTIGRAVITY LIVING PARTICLE FIELD (60FPS) ==================== */
+    (function initAntigravityParticles() {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = document.getElementById("antigravity-canvas");
+      if (!canvas || reduceMotion) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = 0, height = 0, dpr = 1;
+      const pointer = { x: -9999, y: -9999, active: false };
+      let particles = [];
+      let rafId = 0;
+
+      function createParticles() {
+        const count = Math.min(82, Math.max(36, Math.floor((width * height) / 16500)));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const isAccent = i % 3 !== 0;
+          const baseRadius = isAccent ? (1.4 + Math.random() * 1.9) : (1.1 + Math.random() * 1.3);
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.34,
+            vy: -0.10 - Math.random() * 0.28, // Gentle upward antigravity drift
+            r: baseRadius,
+            isAccent,
+            alpha: 0.24 + Math.random() * 0.42,
+            phase: Math.random() * Math.PI * 2,
+            kind: i % 9 === 0 ? "ring" : "dot"
+          });
+        }
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createParticles();
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", e => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener("pointerleave", () => { pointer.active = false; });
+
+      function step(ts) {
+        ctx.clearRect(0, 0, width, height);
+
+        const isLight = state.theme === "light";
+        const accentRgb = isLight ? "90, 117, 20" : "168, 200, 101";
+        const slateRgb  = isLight ? "94, 104, 89" : "152, 167, 172";
+        const repelRadius = 155;
+        const linkDist = 118;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          // Gentle sinusoidal lateral sway + natural upward float
+          p.x += p.vx + Math.sin(ts * 0.0007 + p.phase) * 0.14;
+          p.y += p.vy;
+
+          // Antigravity cursor repulsion & orbital swirl
+          if (pointer.active) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq > 1 && distSq < repelRadius * repelRadius) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / repelRadius) * 0.85;
+              p.vx += (dx / dist) * force * 0.14;
+              p.vy += (dy / dist) * force * 0.14;
+            }
+          }
+
+          // Smooth velocity damping back toward natural upward drift
+          p.vx *= 0.965;
+          p.vy = p.vy * 0.965 + (-0.18) * 0.035;
+
+          // Wrap seamlessly around viewport edges
+          if (p.y < -14) { p.y = height + 14; p.x = Math.random() * width; }
+          if (p.y > height + 18) p.y = -12;
+          if (p.x < -14) p.x = width + 14;
+          if (p.x > width + 14) p.x = -14;
+        }
+
+        // Delicate constellation links near the cursor + subtle nearby pairs
+        ctx.lineWidth = 1;
+        for (let i = 0; i < particles.length; i++) {
+          const a = particles[i];
+          for (let j = i + 1; j < particles.length; j++) {
+            const b = particles[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < linkDist * linkDist) {
+              const dist = Math.sqrt(d2);
+              let boost = 1;
+              if (pointer.active) {
+                const mx = (a.x + b.x) * 0.5 - pointer.x;
+                const my = (a.y + b.y) * 0.5 - pointer.y;
+                if (mx * mx + my * my < 220 * 220) boost = 2.1;
+              }
+              const lineAlpha = (1 - dist / linkDist) * (isLight ? 0.12 : 0.14) * boost;
+              ctx.strokeStyle = `rgba(${accentRgb}, ${Math.min(0.32, lineAlpha).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw floating dots & occasional subtle architectural rings
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const rgb = p.isAccent ? accentRgb : slateRgb;
+          const a = isLight ? p.alpha * 0.85 : p.alpha;
+          ctx.beginPath();
+          if (p.kind === "ring") {
+            ctx.arc(p.x, p.y, p.r * 1.9, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(${rgb}, ${(a * 0.72).toFixed(3)})`;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          } else {
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        if (!document.hidden) {
+          rafId = requestAnimationFrame(step);
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          cancelAnimationFrame(rafId);
+        } else {
+          rafId = requestAnimationFrame(step);
+        }
+      });
+
+      resize();
+      rafId = requestAnimationFrame(step);
+    })();
 
     loadLatestRelease();
   </script>
