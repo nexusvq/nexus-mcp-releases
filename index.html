@@ -176,19 +176,21 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-top: 2px;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
     .nav-links a {
       font-size: 13px;
       color: var(--text-2);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 7px;
       border: 1px solid transparent;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .nav-links a:hover {
@@ -243,6 +245,7 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
       border: 1px solid var(--line);
       background: var(--button);
@@ -269,10 +272,10 @@
 
     /* ==================== HERO — 2-COLUMN CANVAS WORKBENCH ==================== */
     .hero {
-      padding: 56px 0 42px;
+      padding: 52px 0 42px;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 32px;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 28px;
       align-items: center;
     }
     .status-pill {
@@ -367,15 +370,17 @@
       overflow: hidden;
     }
     .stage-titlebar {
-      height: 38px;
+      height: 40px;
       padding: 0 14px;
       background: var(--rail);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-size: 12px;
       color: var(--text-2);
+      white-space: nowrap;
     }
     .stage-dots {
       display: flex;
@@ -456,7 +461,8 @@
       gap: 8px;
       font-size: 11px;
       color: #A8C865;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
     .stage-footer {
       padding: 11px 16px;
@@ -757,11 +763,13 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+    }
     @media (max-width: 980px) {
       .hero, .split-bottom, .prompt-grid { grid-template-columns: 1fr; }
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
       .col-7, .col-5, .col-6, .col-4 { grid-column: span 12; }
-      .nav-links { display: none; }
     }
     @media (max-width: 600px) {
       .steps-grid, .trust-badges { grid-template-columns: 1fr; }
@@ -864,9 +872,9 @@
           <div class="stage-titlebar">
             <div class="stage-dots">
               <img src="./nexus-logo.png" alt="" />
-              <span>NEXUS MCP · Luồng thực thi cục bộ</span>
+              <span>NEXUS MCP · Kết nối cục bộ</span>
             </div>
-            <span class="mono" style="color:var(--focus);">LOCAL NAMED PIPE</span>
+            <span class="mono" style="color:var(--focus);font-size:11px;">NAMED PIPE</span>
           </div>
           <div class="stage-body">
             <div class="arch-flow">
@@ -883,7 +891,7 @@
                 <span class="arch-tag">Tự đăng ký</span>
               </div>
 
-              <div class="arch-connector">▼ Giao tiếp stdio + Skill chỉ đường tự cài sẵn ▼</div>
+              <div class="arch-connector">▼ Giao tiếp stdio · Skill chỉ đường tự cài sẵn ▼</div>
 
               <div class="arch-node highlight">
                 <div class="arch-node-left">
@@ -892,13 +900,13 @@
                   </div>
                   <div>
                     <h4>NEXUS MCP Server &amp; Control Center</h4>
-                    <p>PDF 300 DPI · CAD Offline · Kho tri thức · Cập nhật ECDSA</p>
+                    <p>PDF 300 DPI · CAD Offline · Tri thức · Cập nhật ECDSA</p>
                   </div>
                 </div>
                 <span class="arch-tag">v0.10.0</span>
               </div>
 
-              <div class="arch-connector">▼ Cầu nối đa phiên bản (Nạp lại &lt; 0.5s) ▼</div>
+              <div class="arch-connector">▼ Cầu nối đa phiên bản · Nạp lại &lt; 0.5s ▼</div>
 
               <div class="arch-node">
                 <div class="arch-node-left">
@@ -906,8 +914,8 @@
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></svg>
                   </div>
                   <div>
-                    <h4>Autodesk Revit (2025 / 2026 / 2027+)</h4>
-                    <p>Tạo Dầm Ngang · Tạo Ván Khuôn · Triển Khai Thép DV · C# Sandbox</p>
+                    <h4>Autodesk Revit 2025 – 2027+</h4>
+                    <p>Tạo Dầm Ngang · Tạo Ván Khuôn · Thép DV · C# Sandbox</p>
                   </div>
                 </div>
                 <span class="arch-tag">Cấm tự Save</span>
@@ -915,8 +923,8 @@
             </div>
           </div>
           <div class="stage-footer">
-            <span>Tự cài .NET 10 Runtime nếu thiếu · Không cần pyRevit</span>
-            <a href="https://github.com/nexusvq/nexus-mcp-releases/releases" style="color:var(--focus);font-weight:600;">Tất cả bản phát hành →</a>
+            <span>Tự cài .NET 10 nếu thiếu · 0 cần pyRevit</span>
+            <a href="https://github.com/nexusvq/nexus-mcp-releases/releases" style="color:var(--focus);font-weight:600;white-space:nowrap;">Tất cả bản phát hành →</a>
           </div>
         </div>
       </section>
@@ -1239,7 +1247,7 @@
           const bullets = rel.body
             .split(/\r?\n/)
             .map(l => l.trim())
-            .filter(l => l.startsWith("- ") && !/SHA-256|Chu ky so|MinBridgeVersion/i.test(l))
+            .filter(l => l.startsWith("- ") && !/^- \*\*(App-Only Zip SHA-256|Chu ky so|MinBridgeVersion)/i.test(l))
             .map(l => l.slice(2).trim())
             .slice(0, 6);
           if (bullets.length > 0) {
